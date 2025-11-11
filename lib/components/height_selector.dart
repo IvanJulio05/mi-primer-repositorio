@@ -3,7 +3,10 @@ import 'package:imc_calculator/core/app_colors.dart';
 import 'package:imc_calculator/core/text_style.dart';
 
 class HeightSelector extends StatefulWidget {
-  const HeightSelector({super.key});
+  final Function(double) updateHeight;
+
+  const HeightSelector({super.key,required this.updateHeight});
+  
 
   @override
   State<HeightSelector> createState() => _HeightSelector();
@@ -33,6 +36,7 @@ class _HeightSelector extends State<HeightSelector> {
                 onChanged: (value) {
                   setState(() {
                     height = value;
+                    widget.updateHeight(height);
                   });
                 },
                 min: 150,

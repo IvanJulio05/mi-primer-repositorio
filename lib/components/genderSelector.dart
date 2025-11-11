@@ -2,37 +2,46 @@ import 'package:flutter/material.dart';
 import 'package:imc_calculator/core/app_colors.dart';
 import 'package:imc_calculator/core/text_style.dart';
 
+// ignore: must_be_immutable
 class GenderSelector extends StatefulWidget {
-  const GenderSelector({super.key});
+
+  bool isfemaleSelected = false;
+  Function(bool) updateGender;
+
+  GenderSelector({super.key,required this.isfemaleSelected, required this.updateGender});
 
   @override
   State<GenderSelector> createState() => _GenderSelectorState();
 }
 
 class _GenderSelectorState extends State<GenderSelector> {
-  bool isfemaleSelected = false;
 
   @override
   Widget build(BuildContext context) {
+
+    
+    
     return Row(
       children: [
-        _genderCard("assets/images/male.png", "HOMBRE"),
-        _genderCard("assets/images/female.png", "MUJER"),
+        _genderCard("assets/images/male.png", "HOMBRE", widget.isfemaleSelected),
+        _genderCard("assets/images/female.png", "MUJER", widget.isfemaleSelected),
       ],
     );
   }
 
-  Widget _genderCard(String imagePath, String genderText) {
+  Widget _genderCard(String imagePath, String genderText,bool isfemaleSelected) {
     return Expanded(
       child: GestureDetector(
         onTap: () {
-          setState(() {
-            if (genderText == "MUJER") {
-              isfemaleSelected = true;
-            } else {
-              isfemaleSelected = false;
-            }
-          });
+          
+          if (genderText == "MUJER") {
+            isfemaleSelected = true;
+          widget.updateGender(isfemaleSelected);
+          } else {
+            isfemaleSelected = false;
+            widget.updateGender(isfemaleSelected);
+          }
+          
         },
         child: Padding(
           padding: const EdgeInsets.only(

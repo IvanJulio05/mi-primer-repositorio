@@ -3,7 +3,10 @@ import 'package:imc_calculator/core/app_colors.dart';
 import 'package:imc_calculator/core/text_style.dart';
 
 class NumberSelector extends StatefulWidget {
-  const NumberSelector({super.key});
+
+  final Function(int,int) updateWeightAge;
+
+  const NumberSelector({super.key,required this.updateWeightAge});
 
   @override
   State<NumberSelector> createState() => _NumberSelectorState();
@@ -48,6 +51,7 @@ class _NumberSelectorState extends State<NumberSelector> {
                           } else {
                             age++;
                           }
+                        widget.updateWeightAge(weight,age);
                         });
                       },
                       style: ElevatedButton.styleFrom(
@@ -70,6 +74,7 @@ class _NumberSelectorState extends State<NumberSelector> {
                               age--;
                             }
                           }
+                          widget.updateWeightAge(weight,age);
                         });
                       },
                       style: ElevatedButton.styleFrom(
