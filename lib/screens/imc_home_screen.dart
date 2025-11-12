@@ -33,7 +33,7 @@ class _ImcHomeScreenState extends State<ImcHomeScreen> {
         Padding(
           padding: const EdgeInsets.only(bottom: 16.0,right: 10, left: 10),
           child: ElevatedButton(onPressed: (){
-            Navigator.push(context, MaterialPageRoute(builder: (context)=>ImcResultScreen()));
+            Navigator.push(context, MaterialPageRoute(builder: (context)=>ImcResultScreen(height: height,weight: weight,)));
 
           },style: ElevatedButton.styleFrom( backgroundColor: AppColor.backgroundButton,foregroundColor: Colors.white,minimumSize: Size(double.infinity, 60),shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))), child: Text("Calcular", style: TextStyle(fontSize: 18),)),
         )

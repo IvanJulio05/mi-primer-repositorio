@@ -1,12 +1,25 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
 import 'package:imc_calculator/core/app_colors.dart';
 import 'package:imc_calculator/core/text_style.dart';
 
 class ImcResultScreen extends StatelessWidget {
-  const ImcResultScreen({super.key});
+
+  final double height;
+  final int weight;
+
+  const ImcResultScreen({super.key,required this.height,required this.weight});
 
   @override
   Widget build(BuildContext context) {
+
+    double imc = (weight)/(pow(height/100, 2));
+    print("peso: $weight");
+    print("altura: $height");
+    print("imc = $imc");    
+    Imc myImc = classifyImc(imc);
+
     return Scaffold(
       backgroundColor: AppColor.background,
       body: Padding(
@@ -33,17 +46,17 @@ class ImcResultScreen extends StatelessWidget {
                     children: [
                       SizedBox(height: 10),
                       Text(
-                        "Sobre peso",
+                        myImc.title,
                         style: TextStyle(
-                          color: Colors.red,
+                          color: myImc.color,
                           fontSize: 25,
                           fontWeight: FontWeight.bold,
                         ),
                       ),
                       SizedBox(height: 10),
-                      Text("25.6", style: TextStyles.numberText),
+                      Text(myImc.imc.toString(), style: TextStyles.numberText),
                       SizedBox(height: 20),
-                      Text("estas en sobre peso para tu altura",style: TextStyles.bodyText,),
+                      Text(myImc.message,style: TextStyles.bodyText,),
                     ],
                   ),
                 ),
@@ -51,7 +64,9 @@ class ImcResultScreen extends StatelessWidget {
             ),
             Padding(
               padding: const EdgeInsets.only(top: 15,bottom: 15,right: 10,left: 10),
-              child: ElevatedButton(onPressed: (){},style: ElevatedButton.styleFrom(backgroundColor: AppColor.backgroundButton,foregroundColor: Colors.white,minimumSize: Size(double.infinity, 60),shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))), child: Text("Recalcular",style: TextStyle(fontSize: 18),),),
+              child: ElevatedButton(onPressed: (){
+                Navigator.pop(context);
+              },style: ElevatedButton.styleFrom(backgroundColor: AppColor.backgroundButton,foregroundColor: Colors.white,minimumSize: Size(double.infinity, 60),shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10))), child: Text("Recalcular",style: TextStyle(fontSize: 18),),),
             )
           ],
           
@@ -59,4 +74,32 @@ class ImcResultScreen extends StatelessWidget {
       ),
     );
   }
+
+
+  Imc classifyImc(double imc){
+
+    if(imc < 18.5){
+      return Imc(imc, "Bajo de peso","estas bajo de peso para tu altura",Colors.yellowAccent);
+    }
+    if(imc >= 18.5 && imc <=24.9){
+      return Imc(imc, "Normal","Estas en optimas condiciones",Colors.green);
+    }
+    else{
+      return Imc(imc, "Sobre peso","Estas en sobre peso para tu altura",Colors.red);
+    }
+
+  }
+
+  
+}
+
+class Imc{
+
+  double imc;
+  String title;
+  String message;
+  Color color;
+
+  Imc(this.imc,this.title,this.message,this.color);
+
 }
