@@ -54,7 +54,7 @@ class ImcResultScreen extends StatelessWidget {
                         ),
                       ),
                       SizedBox(height: 10),
-                      Text(myImc.imc.toString(), style: TextStyles.numberText),
+                      Text(myImc.imc.toStringAsFixed(2), style: TextStyles.numberText),
                       SizedBox(height: 20),
                       Text(myImc.message,style: TextStyles.bodyText,),
                     ],
